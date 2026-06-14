@@ -1,0 +1,13 @@
+fastapi
+
+langgraph
+dotenv
+
+langchain
+langchain-community
+langchain-core
+langchain_experimental
+
+# OpenAI Integration
+langchain-openai
+openai
