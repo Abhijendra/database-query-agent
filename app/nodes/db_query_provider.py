@@ -20,20 +20,26 @@ def query_db(state: AgentState):
         conn.close()
     except sqlite3.Error as e:
         logger.error(f"DB error: {e}", exc_info=True)
+        final_answer = "results not fetched from DB, please refine your question."
         return {
             "db_status": "error",
-            "results": "results not fetched from DB, please refine your question."
+            "results": final_answer,
+            "final_answer": final_answer
         }
     
     if not rows:
         logger.info("Query returned no rows.")
+        final_answer = "No rows fetched from DB."
         return {
             "db_status": "empty",
-            "results": "No rows fetched from DB."
+            "results": final_answer,
+            "final_answer": final_answer
         }
     
     logger.info(f"Query returned {len(rows)}row(s).")
+    final_answer = json.dumps(rows)
     return {
             "db_status": "success",
-            "results": json.dumps(rows),
+            "results": final_answer,
+            "final_answer": final_answer
     }

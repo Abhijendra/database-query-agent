@@ -7,7 +7,7 @@ class AgentState(TypedDict):
     selected_tables: Optional[List[str]]
     sql_query: Optional[str]
     validation_error: Optional[str]
-    db_error: Optional[Literal["success", "empty", "error"]]
+    db_status: Optional[Literal["success", "empty", "error"]]
     retry_count: int
     results: Optional[str]
     summary: Optional[str]

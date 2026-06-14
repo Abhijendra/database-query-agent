@@ -1,9 +1,10 @@
 import os
 from langchain_openai import ChatOpenAI
+from app.config import Config
 
 def get_llm(model:str = None):
-    provider = os.getenv("LLM_PROVIDER", "openai").lower()
-    model = model or os.getenv("LLM_MODEL", "gpt-4o-mini")
+    provider = Config.provider
+    model = model or Config.model
     
     if provider == "openai":
         api_key = os.getenv("OPENAI_API_KEY")

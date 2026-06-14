@@ -31,7 +31,7 @@ class IntentClassifier(BaseModel):
 def classify_intent(state:AgentState):
     question = state["question"]
     history = state["conversation_history"]
-    llm = get_llm(model="gpt-3.5-turbo")
+    llm = get_llm(model="gpt-4.1-nano-2025-04-14")
 
     messages = [SystemMessage(content=SYSTEM_PROMPT)]
     for msg in history:

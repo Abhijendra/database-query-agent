@@ -57,7 +57,7 @@ All pipeline nodes must already be working before wiring in memory.
 | `app/nodes/intent_classifier.py` | Pass `conversation_history` to LLM messages |
 | `app/nodes/sql_builder.py` | Pass `conversation_history` to LLM messages |
 | `app/nodes/decline.py` | Set `state["final_answer"]` |
-| `app/nodes/db_error_provider.py` | Set `state["final_answer"]` |
+| `app/nodes/db_status_provider.py` | Set `state["final_answer"]` |
 | `app/nodes/result_summarizer.py` | Set `state["final_answer"]` (copy from `summary`) |
 
 ## Files to create

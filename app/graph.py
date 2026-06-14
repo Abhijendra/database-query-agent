@@ -7,7 +7,7 @@ from app.nodes.table_selector import select_tables
 from app.nodes.sql_builder import build_sql
 from app.nodes.sql_validator import validate_sql
 from app.nodes.db_query_provider import query_db
-from app.nodes.db_error_provider import end_with_error
+from app.nodes.db_status_provider import end_with_error
 from app.nodes.result_summarizer import summarize_result
 
 MAX_RETRIES = 10
@@ -25,7 +25,7 @@ def route_validation(state: AgentState) -> str:
     return "query_db"
 
 def route_results(state:AgentState) -> str:
-    if state["db_error"] == "success":
+    if state["db_status"] == "success":
         return "summarize_result"
     else:
         return "post_to_teams"
