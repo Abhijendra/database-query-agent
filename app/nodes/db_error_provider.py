@@ -1,4 +1,5 @@
 from app.state import AgentState
 
 def end_with_error(state:AgentState):
-    return "Error occured while building SQL. Please refine your question."
+    final_answer = "Results not fetched from DB, please refine your question."
+    return {"summary": final_answer, "final_answer": final_answer}

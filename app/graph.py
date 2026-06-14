@@ -9,6 +9,7 @@ from app.nodes.sql_validator import validate_sql
 from app.nodes.db_query_provider import query_db
 from app.nodes.db_error_provider import end_with_error
 from app.nodes.result_summarizer import summarize_result
+
 MAX_RETRIES = 10
 
 def route_intent(state: AgentState) -> str:
@@ -50,6 +51,5 @@ def build_graph():
     graph.add_edge("build_sql", "validate_sql")
     graph.add_conditional_edges("validate_sql", route_validation)
     graph.add_conditional_edges("query_db", route_results)
-
 
     return graph.compile()

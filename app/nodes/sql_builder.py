@@ -1,4 +1,4 @@
-from langchain_core.messages import SystemMessage, HumanMessage
+from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 
 from app.state import AgentState
 from app.llm.client import get_llm
@@ -34,13 +34,19 @@ SYSTEM_PROMPT = """
 
 def build_sql(state: AgentState):
     question = state["question"]
+    history = state["conversation_history"]
     # selected_tables = state["selected_tables"]
 
     llm = get_llm()
-    result = llm.invoke([
-        SystemMessage(content=SYSTEM_PROMPT.format(schema=SCHEMA)),
-        HumanMessage(content=question)
-    ])
+    messages = [SystemMessage(content=SYSTEM_PROMPT.format(schema=SCHEMA))]
+    for msg in history:
+        if msg["role"] == "user":
+            messages.append(HumanMessage(content=msg["content"]))
+        else:
+            messages.append(AIMessage(content=msg["content"]))
+    messages.append(HumanMessage(content=question))
+
+    result = llm.invoke(messages)
     sql_query = result.content.strip()
     return {"sql_query": sql_query}
     

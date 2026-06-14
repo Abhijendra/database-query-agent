@@ -26,4 +26,4 @@ def summarize_result(state: AgentState):
         SystemMessage(content=SYSTEM_PROMPT.format(question=question)),
         HumanMessage(content=query_results)
     ])
-    return {"summary": result.summary}
+    return {"summary": result.summary, "final_answer" : result.summary}
